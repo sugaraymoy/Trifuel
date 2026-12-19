@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<title>Triathlon & Ironman Fueling + DIY Hydration Planner</title>
+<style>
+  :root {
+    --bg: #080d1a;
+    --bg-gradient: radial-gradient(circle at 15% 10%, #162447 0%, #080d1a 55%, #050811 100%);
+    --card: #11192e;
+    --card-alt: #18233f;
+    --border: #263659;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --tri-orange: #f97316;
+    --tri-red: #ef4444;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --cyan: #22d3ee;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    background-image: var(--bg-gradient);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 24px 16px 64px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+
+  /* HERO HEADER WITH TRIATHLON / IRONMAN VIBE */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #172554 100%);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--tri-orange);
+    border-radius: 16px;
+    padding: 26px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .hero-title-wrap {
+    max-width: 680px;
+  }
+  .tri-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(249, 115, 22, 0.14);
+    border: 1px solid rgba(249, 115, 22, 0.4);
+    color: #fdba74;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #ffffff 0%, #38bdf8 60%, #fb923c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.94rem;
+  }
+  .tri-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .discipline-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+  .discipline-chip svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--tri-orange);
+  }
+  .print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--tri-orange) 0%, #ea580c 100%);
+    color: #ffffff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .print-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.5);
+  }
+  .print-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* LAYOUT & CARDS */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 1.2rem;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+  }
+  .section-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .section-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--tri-orange);
+    box-shadow: 0 0 8px var(--tri-orange);
+  }
+  .badge {
+    font-size: 0.73rem;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .badge.orange {
+    background: rgba(249, 115, 22, 0.15);
+    color: #fdba74;
+    border-color: rgba(249, 115, 22, 0.35);
+  }
+  .badge.cyan {
+    background: rgba(34, 211, 238, 0.14);
+    color: var(--cyan);
+    border-color: rgba(34, 211, 238, 0.35);
+  }
+
+  /* FORM FIELDS */
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+  }
+  .form-row label {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  .form-row input, .form-row select {
+    background: #0a101f;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.96rem;
+    width: 100%;
+    transition: border-color 0.15s ease;
+  }
+  .form-row input:focus, .form-row select:focus {
+    outline: none;
+    border-color: var(--tri-orange);
+  }
+  .hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* STAT & OUTPUT BOXES */
+  .output-box {
+    background: var(--card-alt);
+    border-left: 4px solid var(--green);
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 12px;
+  }
+  .output-box.amber {
+    border-left-color: var(--tri-orange);
+  }
+  .output-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+  }
+  .stat {
+    background: rgba(8, 13, 26, 0.65);
+    border: 1px solid rgba(51, 65, 85, 0.6);
+    padding: 10px 12px;
+    border-radius: 8px;
+  }
+  .stat .label {
+    font-size: 0.74rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+  .stat .value {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--green);
+    margin-top: 3px;
+  }
+  .stat .sub {
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+
+  /* MENUS & HYDRATION CARDS */
+  .menu-box {
+    margin-top: 16px;
+    background: rgba(8, 13, 26, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .menu-box h3 {
+    margin: 0 0 10px;
+    font-size: 0.98rem;
+    color: #f8fafc;
+  }
+  .hydration-card {
+    margin-top: 16px;
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.07) 0%, rgba(56, 189, 248, 0.04) 100%);
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .hydration-card h4 {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+    color: var(--cyan);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .recipe-item {
+    background: rgba(8, 13, 26, 0.75);
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+  }
+  .recipe-item .r-lbl {
+    font-size: 0.73rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+  .recipe-item .r-val {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-top: 2px;
+  }
+  .recipe-item .r-sub {
+    font-size: 0.75rem;
+    color: var(--cyan);
+    margin-top: 2px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    color: var(--accent);
+    font-weight: 700;
+    background: rgba(8, 13, 26, 0.5);
+  }
+  tr:last-child td { border-bottom: none; }
+  .note-banner {
+    background: rgba(249, 115, 22, 0.1);
+    border: 1px solid rgba(249, 115, 22, 0.35);
+    color: #fed7aa;
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    margin-top: 12px;
+  }
+  .sub-panel {
+    background: rgba(8, 13, 26, 0.45);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .sub-panel h3 {
+    margin: 0 0 12px;
+    color: var(--accent);
+    font-size: 1.04rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  footer {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 26px;
+  }
+
+  /* PRINT STYLESHEET FOR CLEAN RACE-DAY / COACH HANDOUT */
+  @media print {
+    body {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      padding: 0 !important;
+      font-size: 11pt;
+    }
+    .container {
+      max-width: 100% !important;
+    }
+    .print-btn {
+      display: none !important;
+    }
+    .hero {
+      background: #f8fafc !important;
+      border: 1px solid #cbd5e1 !important;
+      border-top: 4px solid #ea580c !important;
+      box-shadow: none !important;
+      color: #0f172a !important;
+      padding: 16px !important;
+      margin-bottom: 14px !important;
+    }
+    .hero h1 {
+      background: none !important;
+      -webkit-text-fill-color: #0f172a !important;
+      color: #0f172a !important;
+      font-size: 1.5rem !important;
+    }
+    .hero p, .discipline-chip, .tri-pill {
+      color: #334155 !important;
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+    }
+    .card {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: none !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      padding: 14px !important;
+      margin-bottom: 14px !important;
+    }
+    .card h2 {
+      color: #0f172a !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+    }
+    .form-row label, .hint, .stat .label, .stat .sub, .recipe-item .r-lbl, .recipe-item .r-sub {
+      color: #475569 !important;
+    }
+    .form-row input, .form-row select {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1px solid #94a3b8 !important;
+    }
+    .output-box, .menu-box, .hydration-card, .stat, .recipe-item, .sub-panel {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    .stat .value, .recipe-item .r-val, th {
+      color: #0f172a !important;
+    }
+    .note-banner {
+      background: #fff7ed !important;
+      color: #7c2d12 !important;
+      border-color: #fdba74 !important;
+    }
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+  .logo-badge {
+    flex: 0 0 auto;
+    filter: drop-shadow(0 4px 12px rgba(249, 115, 22, 0.28));
+  }
+  .calendar-picker-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #172554;
+    border: 1px solid var(--accent);
+    color: #e0f2fe;
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .date-input-wrap {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .date-input-wrap input[type="date"] {
+    flex: 1 1 auto;
+    color-scheme: dark;
+  }
+
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO HEADER -->
+  <div class="hero">
+    <div class="hero-top">
+      <div class="hero-title-wrap">
+        <div class="brand-row">
+  <div class="logo-badge" aria-label="RMoy Logo">
+    <svg viewBox="0 0 64 64" width="54" height="54" role="img" aria-label="RMoy">
+      <defs>
+        <linearGradient id="rmoyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f97316"/>
+          <stop offset="55%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#10b981"/>
+        </linearGradient>
+      </defs>
+      <rect x="3" y="3" width="58" height="58" rx="16" fill="#0b1326" stroke="url(#rmoyGrad)" stroke-width="3"/>
+      <text x="32" y="31" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="18" font-weight="900" letter-spacing="0.5">R</text>
+      <text x="32" y="49" text-anchor="middle" fill="#fdba74" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.2">MOY</text>
+    </svg>
+  </div>
+<div><div class="tri-pill">
+          <span>SWIM &bull; BIKE &bull; RUN</span>
+          <span>&bull;</span>
+          <span>ENDURANCE NUTRITION &amp; HYDRATION</span>
+        </div>
+        <h1>Triathlon &amp; Ironman Fueling Planner</h1></div></div>
+        <p>Race-week carbohydrate loading, pre-start fueling, bike &amp; run pacing intervals, and custom Celtic salt electrolyte recipes.</p>
+        <div class="tri-icons">
+          <span class="discipline-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c2 0 3-1 4-1s2 1 4 1 3-1 4-1 2 1 4 1 3-1 4-1"/><path d="M2 20c2 0 3-1 4-1s2 1 4 1 3-1 4-1 2 1 4 1 3-1 4-1"/><circle cx="16" cy="7" r="2"/><path d="M7 12l4-2 3 2 3-2"/></svg>
+            Swim Prep
+          </span>
+          <span class="discipline-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+            Aero Bike Fueling
+          </span>
+          <span class="discipline-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-4 2 1 3-5-2-3-4 1-2 3"/><path d="M15 11l3 2 2-1"/></svg>
+            Marathon / Run Pacing
+          </span>
+          <span class="discipline-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            DIY Electrolytes
+          </span>
+        </div>
+      </div>
+
+      <button type="button" class="print-btn" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print / Save PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- ATHLETE PROFILE & PLAN DETAILS -->
+  <div class="card">
+    <h2>
+      <span class="section-title"><span class="section-dot"></span>Athlete Profile &amp; Race / Session Details</span>
+      <span class="badge orange">Athlete &amp; Environment</span>
+    </h2>
+    <div class="grid-3">
+      <div class="form-row">
+        <label for="athleteName">Athlete Name</label>
+        <input type="text" id="athleteName" placeholder="Enter athlete name" />
+        <span class="hint">Appears on printed race-week / training plan.</span>
+      </div>
+      <div class="form-row">
+        <label for="planDate">Event / Plan Date</label>
+        <div class="date-input-wrap"><input type="date" id="planDate" oninput="recalculateAll()" /><button type="button" class="calendar-picker-btn" onclick="openEventCalendar()">Calendar</button></div>
+        <span class="hint">Target race date or key training block date.</span>
+      </div>
+      <div class="form-row">
+        <label for="eventTitle">Target Race / Workout Focus</label>
+        <input type="text" id="eventTitle" placeholder="e.g. Ironman 70.3 / Olympic Tri / Long Brick" />
+        <span class="hint">Optional label for your printed sheet.</span>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:4px;">
+      <div class="form-row">
+        <label for="weight">Body Weight (kg)</label>
+        <input type="number" id="weight" value="74" min="30" max="200" step="0.5" oninput="recalculateAll()" />
+        <span class="hint">Used for daily carb loading &amp; race-morning targets.</span>
+      </div>
+      <div class="form-row">
+        <label for="fiberPref">Gut Comfort Preference</label>
+        <select id="fiberPref" onchange="recalculateAll()">
+          <option value="low_fiber">Zero / Low-Fiber (No bananas on race morning)</option>
+          <option value="standard">Standard (Includes ripe bananas)</option>
+        </select>
+        <span class="hint">Avoid high fiber on race morning to prevent GI distress.</span>
+      </div>
+      <div class="form-row">
+        <label for="sweatRate">Sweat / Climate Profile</label>
+        <select id="sweatRate" onchange="recalculateAll()">
+          <option value="normal">Standard Humid (~650ml/hr, ~1.5g salt/L)</option>
+          <option value="heavy" selected>Hot / Heavy Sweater (~800ml/hr, ~2.0g salt/L)</option>
+          <option value="cool">Indoor AC / Cool (~500ml/hr, ~1.2g salt/L)</option>
+        </select>
+        <span class="hint">Scales water &amp; Celtic/sea salt across all drink recipes.</span>
+      </div>
+    </div>
+
+    <div class="note-banner">
+      <strong>Kitchen Measurement Guide:</strong> 1 level tsp Celtic/sea salt &approx; <strong>5.5g</strong> (~2,100mg sodium) &bull; 1/4 tsp &approx; <strong>1.4g</strong> &bull; 1 level tbsp sugar &approx; <strong>12.5g carbs</strong> &bull; Fresh lime juice adds potassium &amp; cuts sweetness (~1.5g carbs per tbsp).
+    </div>
+  </div>
+
+  <!-- SECTION A: 2 DAYS BEFORE -->
+  <div class="card">
+    <h2>
+      <span class="section-title"><span class="section-dot"></span>A) 2 Days Before Race / Key Training</span>
+      <span class="badge">48-Hour Glycogen Load</span>
+    </h2>
+    <div class="grid-2">
+      <div class="form-row">
+        <label for="loadPerKg">Daily Carbohydrate Target (g / kg body weight)</label>
+        <input type="number" id="loadPerKg" value="8.9" min="4" max="12" step="0.1" oninput="recalculateAll()" />
+        <span class="hint">Endurance standard: <strong>8–10 g/kg/day</strong> (592g–740g at 74 kg).</span>
+      </div>
+      <div class="output-box">
+        <div class="output-grid">
+          <div class="stat">
+            <div class="label">Daily Carb Target</div>
+            <div class="value" id="out1_dailyCarbs">659 g</div>
+            <div class="sub" id="out1_range">Range (8–10g/kg): 592–740 g</div>
+          </div>
+          <div class="stat">
+            <div class="label">2-Day Total Load</div>
+            <div class="value" id="out1_twoDay">1,318 g</div>
+            <div class="sub">Day -2 &amp; Day -1 combined</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU A -->
+    <div class="menu-box">
+      <h3>Recommended Daily Carb-Loading Menu (~<span id="menuA_total">659</span>g Carbs)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Meal / Timing</th>
+            <th>Menu Suggestion (Scaled to Target)</th>
+            <th>Approx. Carbs</th>
+          </tr>
+        </thead>
+        <tbody id="menuA_body">
+          <tr>
+            <td><strong>Breakfast</strong></td>
+            <td>1 Roti Telur + 1 Teh Tarik + 2 slices white bread with honey</td>
+            <td><strong>145 g</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Lunch</strong></td>
+            <td>~3.0 cups cooked white rice + lean chicken / char siew + 1 sweet drink / iced coffee</td>
+            <td><strong>175 g</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Dinner</strong></td>
+            <td>~3.0 cups cooked white rice + steamed/grilled fish + 1 glass fruit juice</td>
+            <td><strong>175 g</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Snacks (Pre/Post Session)</strong></td>
+            <td>2 soft white buns + 2 slices white bread with honey + 750ml DIY isotonic drink</td>
+            <td><strong>164 g</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- HYDRATION RECIPE A -->
+    <div class="hydration-card">
+      <h4>
+        <span>DIY Hydration Prep — Daily Carb-Load &amp; Night-Before Sipping Mix</span>
+        <span class="badge cyan">1,500 ml / Day (3 &times; 500ml Bottles)</span>
+      </h4>
+      <div class="recipe-grid" id="hydA_grid">
+        <div class="recipe-item">
+          <div class="r-lbl">Water</div>
+          <div class="r-val">1,500 ml (1.5 L)</div>
+          <div class="r-sub">Split into 3 &times; 500ml bottles</div>
+        </div>
+        <div class="recipe-item">
+          <div class="r-lbl">Celtic / Sea Salt</div>
+          <div class="r-val">3.0 g</div>
+          <div class="r-sub">~1/2 tsp (2.0g/L)</div>
+        </div>
+        <div class="recipe-item">
+          <div class="r-lbl">Sugar</div>
+          <div class="r-val">85 g</div>
+          <div class="r-sub">6.8 tbsp (~90g total carbs)</div>
+        </div>
+        <div class="recipe-item">
+          <div class="r-lbl">Fresh Lime Juice</div>
+          <div class="r-val">3 tbsp (45 ml)</div>
+          <div class="r-sub">~1.5–2 whole limes</div>
+        </div>
+      </div>
+      <div class="hint" style="margin-top:8px; color:#cbd5e1;" id="hydA_note">
+        How to use: Replaces store-bought isotonic drinks in your pre-race menu (~30g carbs per 500ml bottle) while pre-loading sodium with Celtic salt the day and night before your race.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION B: RACE MORNING -->
+  <div class="card">
+    <h2>
+      <span class="section-title"><span class="section-dot"></span>B) Race Morning Pre-Start Fueling</span>
+      <span class="badge">Liver Glycogen Top-Off</span>
+    </h2>
+    <div class="grid-2">
+      <div class="form-row">
+        <label for="preCarbsPerKgHr">Pre-Race Carb Rate (g / kg per hour before)</label>
+        <input type="number" id="preCarbsPerKgHr" value="1.0" min="0.5" max="1.5" step="0.1" oninput="recalculateAll()" />
+        <span class="hint">Coach rule: <strong>1 g/kg per hour before</strong> (e.g. 2g/kg at 2h, 3.5g/kg at 3.5h).</span>
+      </div>
+      <div class="form-row">
+        <label for="hoursBefore">Hours Before Race Start</label>
+        <input type="number" id="hoursBefore" value="3.5" min="1" max="4.5" step="0.5" oninput="recalculateAll()" />
+        <span class="hint">Typical: 3.5 hrs before (e.g. 3:30 AM wake-up for a 7:00 AM gun).</span>
+      </div>
+    </div>
+
+    <div class="output-box">
+      <div class="output-grid">
+        <div class="stat">
+          <div class="label">Total Pre-Race Carbs</div>
+          <div class="value" id="out2_preCarbs">259 g</div>
+          <div class="sub" id="out2_formula">1.0 g &times; 74 kg &times; 3.5 hrs</div>
+        </div>
+        <div class="stat">
+          <div class="label">Upon Waking (~75%)</div>
+          <div class="value" id="out2_win1">194 g</div>
+          <div class="sub">Primary breakfast (e.g. 3:30 AM)</div>
+        </div>
+        <div class="stat">
+          <div class="label">In Transit (~25%)</div>
+          <div class="value" id="out2_win2">65 g</div>
+          <div class="sub">Transition / car top-up (~2 hrs out)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU B -->
+    <div class="menu-box">
+      <h3>Phased Race-Morning Menu (Distributed — Not All at Once)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Timing Phase</th>
+            <th>Recommended Food &amp; Drink</th>
+            <th>Approx. Carbs</th>
+          </tr>
+        </thead>
+        <tbody id="menuB_body">
+          <tr>
+            <td><strong>Upon Waking (3.5 hrs before)</strong></td>
+            <td>5 slices white toast + 2.5 tbsp honey/seedless jam + 1 plain white bun + water</td>
+            <td><strong>~194 g</strong></td>
+          </tr>
+          <tr>
+            <td><strong>In Car / Transition (~2 hrs before)</strong></td>
+            <td>1 soft white bun with honey/jam + 500ml DIY Race-Morning Drink (below)</td>
+            <td><strong>~65 g</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Final 60 mins before Swim Start</strong></td>
+            <td>Stop all solid food. Finish final sips of water or light electrolyte drink 30–45 mins before gun.</td>
+            <td><strong>0–10 g</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- HYDRATION RECIPE B -->
+    <div class="hydration-card">
+      <h4>
+        <span>DIY Hydration Prep — Race Morning Pre-Start Bottle</span>
+        <span class="badge cyan">500 ml Bottle (Sip from waking until 30–45m pre-start)</span>
+      </h4>
+      <div class="recipe-grid" id="hydB_grid">
+        <div class="recipe-item">
+          <div class="r-lbl">Water</div>
+          <div class="r-val">500 ml</div>
+          <div class="r-sub">1 standard sports bottle</div>
+        </div>
+        <div class="recipe-item">
+          <div class="r-lbl">Celtic / Sea Salt</div>
+          <div class="r-val">1.5 g</div>
+          <div class="r-sub">~1/4 tsp (sodium pre-load)</div>
+        </div>
+        <div class="recipe-item">
+          <div class="r-lbl">Sugar</div>
+          <div class="r-val">28 g</div>
+          <div class="r-sub">2.2 tbsp (~30g total carbs)</div>
+        </div>
+        <div class="recipe-item">
+          <div class="r-lbl">Fresh Lime Juice</div>
+          <div class="r-val">1 tbsp (15 ml)</div>
+          <div class="r-sub">~1/2 lime for clean taste</div>
+        </div>
+      </div>
+      <div class="hint" style="margin-top:8px; color:#cbd5e1;" id="hydB_note">
+        How to use: Mix the night before and chill in the fridge. Sip gradually from waking through your drive to transition to top off plasma volume and deliver ~30g fast-absorbing carbs.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION C: DURING RACE -->
+  <div class="card" id="secC">
+    <h2>
+      <span class="section-title"><span class="section-dot"></span>C) During Race Execution (Bike &amp; Run)</span>
+      <span class="badge orange">Race-Day Gel &amp; Aid Station Plan</span>
+    </h2>
+    <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">
+      <strong>Bike:</strong> <code>Distance &divide; Speed</code> &bull; <strong>Run:</strong> <code>(Distance &times; Pace min/km) &divide; 60</code>. Total Carbs = <code>Carbs/hr &times; Duration</code>.
+    </p>
+
+    <div class="grid-2">
+      <!-- C1: BIKE -->
+      <div class="sub-panel">
+        <h3>Race Bike Leg</h3>
+        <div class="form-row">
+          <label for="bikeCarbsHr">Target Carbs per Hour (g/hr)</label>
+          <input type="number" id="bikeCarbsHr" value="75" min="20" max="120" step="5" oninput="recalculateAll()" />
+          <span class="hint">Recommended: 60–90 g/hr (gut-trained).</span>
+        </div>
+        <div class="form-row">
+          <label for="bikeDist">Bike Distance (km)</label>
+          <input type="number" id="bikeDist" value="40" min="1" max="250" step="1" oninput="recalculateAll()" />
+        </div>
+        <div class="form-row">
+          <label for="bikeSpeed">Target Average Speed (km/h)</label>
+          <input type="number" id="bikeSpeed" value="32" min="5" max="60" step="0.5" oninput="recalculateAll()" />
+          <span class="hint" id="bikeDurationHint">Est. Bike Time: 1 hr 15 min (75 mins)</span>
+        </div>
+        <div class="form-row">
+          <label for="bikeGelCarbs">Carbs per Gel Pack (g)</label>
+          <input type="number" id="bikeGelCarbs" value="22" min="10" max="60" step="1" oninput="recalculateAll()" />
+        </div>
+        <div class="form-row">
+          <label for="bikeStations">Number of Drink Stations on Bike Course</label>
+          <input type="number" id="bikeStations" value="2" min="0" max="30" step="1" oninput="recalculateAll()" />
+          <span class="hint" id="bikeStationHint">Approx. 1 station every ~13.3 km</span>
+        </div>
+
+        <div class="output-box">
+          <div class="output-grid">
+            <div class="stat">
+              <div class="label">Bike Carbs</div>
+              <div class="value" id="out3_bikeCarbs">94 g</div>
+            </div>
+            <div class="stat">
+              <div class="label">Gel Packs</div>
+              <div class="value" id="out4_bikeGels">4.3</div>
+              <div class="sub" id="out4_bikeGelsRound">Pack 5 gels</div>
+            </div>
+            <div class="stat">
+              <div class="label">Feeding Interval</div>
+              <div class="value" id="out5_bikeMins">17.6 min</div>
+              <div class="sub">1 gel every ~18 mins</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C2: RUN -->
+      <div class="sub-panel">
+        <h3>Race Run Leg</h3>
+        <div class="form-row">
+          <label for="runCarbsHr">Target Carbs per Hour (g/hr)</label>
+          <input type="number" id="runCarbsHr" value="65" min="20" max="110" step="5" oninput="recalculateAll()" />
+          <span class="hint">Coach note: ~45g (2 gels/hr) to 68g/hr (3 gels/hr, every 20 min).</span>
+        </div>
+        <div class="form-row">
+          <label for="runDist">Run Distance (km)</label>
+          <input type="number" id="runDist" value="10" min="1" max="100" step="0.5" oninput="recalculateAll()" />
+        </div>
+        <div class="form-row">
+          <label for="runPace">Target Average Pace (mins / km — format MM:SS)</label>
+          <input type="text" id="runPace" value="5:30" placeholder="e.g. 5:30" oninput="recalculateAll()" />
+          <span class="hint" id="runDurationHint">Est. Run Time: 55 mins</span>
+        </div>
+        <div class="form-row">
+          <label for="runGelCarbs">Carbs per Gel Pack (g)</label>
+          <input type="number" id="runGelCarbs" value="22" min="10" max="60" step="1" oninput="recalculateAll()" />
+        </div>
+        <div class="form-row">
+          <label for="runStations">Number of Drink Stations on Run Course</label>
+          <input type="number" id="runStations" value="4" min="0" max="40" step="1" oninput="recalculateAll()" />
+          <span class="hint" id="runStationHint">Approx. 1 station every ~2.0 km</span>
+        </div>
+
+        <div class="output-box">
+          <div class="output-grid">
+            <div class="stat">
+              <div class="label">Run Carbs</div>
+              <div class="value" id="out6_runCarbs">60 g</div>
+            </div>
+            <div class="stat">
+              <div class="label">Gel Packs</div>
+              <div class="value" id="out7_runGels">2.7</div>
+              <div class="sub" id="out7_runGelsRound">Pack 3 gels</div>
+            </div>
+            <div class="stat">
+              <div class="label">Feeding Interval</div>
+              <div class="value" id="out8_runMins">20.0 min</div>
+              <div class="sub">1 gel every ~20 mins</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="output-box amber" style="margin-top:16px;">
+      <div class="output-grid">
+        <div class="stat">
+          <div class="label">Total Race Carbs (Bike + Run)</div>
+          <div class="value" style="color:var(--tri-orange);" id="totalRaceCarbs">154 g</div>
+        </div>
+        <div class="stat">
+          <div class="label">Total Gel Packs Needed</div>
+          <div class="value" style="color:var(--tri-orange);" id="totalRaceGels">7.0 packs</div>
+          <div class="sub" id="totalRaceGelsCarry">Carry 8 packs (+1 spare)</div>
+        </div>
+        <div class="stat">
+          <div class="label">Total Active Time (Bike + Run)</div>
+          <div class="value" style="color:var(--tri-orange);" id="totalRaceTime">2h 10m</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BIKE ONLY DRINK PREP (2 x 700ml BOTTLES) -->
+    <div class="hydration-card">
+      <h4>
+        <span>DIY Hydration Prep — Bike Leg Only (2 &times; 700 ml Bottles Max)</span>
+        <span class="badge cyan" id="hydC_volBadge">Prep: 2 Bottles (1,400 ml total)</span>
+      </h4>
+      <div class="recipe-grid" id="hydC_grid"></div>
+      <div class="hint" style="margin-top:8px; color:#cbd5e1;" id="hydC_note"></div>
+      <div id="bikeStationTableWrap" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- RUN AID STATION STRATEGY (NO BOTTLE RECIPE) -->
+    <div class="hydration-card" style="border-color: rgba(249, 115, 22, 0.35); background: linear-gradient(135deg, rgba(249, 115, 22, 0.07) 0%, rgba(56, 189, 248, 0.03) 100%);">
+      <h4 style="color:#fdba74;">
+        <span>Run Leg Aid Station Plan (No Bottle Prep Needed)</span>
+        <span class="badge orange" id="runAidBadge">Aid Stations Only</span>
+      </h4>
+      <div class="recipe-grid" id="runAid_grid"></div>
+      <div class="hint" style="margin-top:8px; color:#cbd5e1;" id="runAid_note"></div>
+      <div id="runStationTableWrap" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- SECTION D: BIKE TRAINING SESSIONS -->
+  <div class="card" id="secD">
+    <h2>
+      <span class="section-title"><span class="section-dot"></span>D) Bike Training Sessions</span>
+      <span class="badge">Indoor Smart Trainer / Outdoor Aero Ride</span>
+    </h2>
+    <p style="font-size:0.84rem; color:var(--muted); margin-top:0;" id="bikeTrainFormulaDesc">
+      <strong>Option 1 Formula:</strong> Duration (hrs) = <code>Distance (km) &divide; Speed (km/h)</code>. Total Carbs = <code>Carbs/hr &times; Duration</code>.
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <div class="form-row">
+          <label for="bikeTrainCalcMode">Calculation Method</label>
+          <select id="bikeTrainCalcMode" onchange="recalculateAll()">
+            <option value="speed_dist" selected>Option 1: Speed &amp; Distance (g/hr target)</option>
+            <option value="power_hrs">Option 2: Average Power &amp; Hours Spent</option>
+          </select>
+          <span class="hint">Switch between pace-based (g/hr) and power-based energy expenditure.</span>
+        </div>
+        <div class="form-row">
+          <label for="bikeTrainEnv">Ride Environment</label>
+          <select id="bikeTrainEnv" onchange="recalculateAll()">
+            <option value="indoor" selected>Indoor Smart Trainer (100% DIY Energy Drink)</option>
+            <option value="outdoor">Outdoor Ride (Half Energy Drink + Half Plain Water + Kurma Only)</option>
+          </select>
+          <span class="hint">Switches bottle split &amp; solid fueling between Indoor and Outdoor modes.</span>
+        </div>
+
+        <!-- Option 1 Inputs -->
+        <div id="bikeOpt1Inputs">
+          <div class="form-row">
+            <label for="bikeTrainCarbsHr">Target Carbs per Hour (g/hr)</label>
+            <input type="number" id="bikeTrainCarbsHr" value="65" min="15" max="120" step="5" oninput="recalculateAll()" />
+            <span class="hint">Recommended: 60–90 g/hr (or lighter ~25–35 g/hr for easy evening recovery rides).</span>
+          </div>
+          <div class="form-row">
+            <label for="bikeTrainDist">Bike Training Distance (km)</label>
+            <input type="number" id="bikeTrainDist" value="45" min="1" max="250" step="1" oninput="recalculateAll()" />
+          </div>
+        </div>
+
+        <!-- Option 2 Inputs -->
+        <div id="bikeOpt2Inputs" style="display:none;">
+          <div class="form-row">
+            <label for="bikeAvgPower">Average Power (Watts)</label>
+            <input type="number" id="bikeAvgPower" value="180" min="50" max="500" step="5" oninput="recalculateAll()" />
+            <span class="hint">From your power meter (Favero Assioma / Wahoo KICKR CORE).</span>
+          </div>
+          <div class="form-row">
+            <label for="bikeHoursSpent">Hours Spent (hrs)</label>
+            <input type="number" id="bikeHoursSpent" value="1.5" min="0.25" max="12" step="0.25" oninput="recalculateAll()" />
+            <span class="hint">Formula: <code>(Avg Power &times; Hours &times; 3.6 &times; 0.45) &divide; 4</code></span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="form-row" id="bikeTrainSpeedRow">
+          <label for="bikeTrainSpeed">Average Speed (km/h)</label>
+          <input type="number" id="bikeTrainSpeed" value="30" min="5" max="60" step="0.5" oninput="recalculateAll()" />
+          <span class="hint" id="bikeTrainDurationHint">Est. Ride Time: 1 hr 30 min (90 mins)</span>
+        </div>
+        <div class="form-row" id="bikeTrainPowerHintRow" style="display:none;">
+          <label>Session Duration (from Hours Spent)</label>
+          <input type="text" id="bikeTrainPowerDurDisplay" value="1 hr 30 min (90 mins)" readonly style="color:#38bdf8; font-weight:600;" />
+          <span class="hint" id="bikeTrainPowerRateHint">Implied Carb Rate: ~65 g/hr</span>
+        </div>
+
+        <div class="form-row" id="bikeTrainKurmaRow" style="display:none;">
+          <label for="bikeTrainKurmaCarbs">Carbs per Kurma / Date (g)</label>
+          <input type="number" id="bikeTrainKurmaCarbs" value="7" min="4" max="25" step="0.5" oninput="recalculateAll()" />
+          <span class="hint">Outdoor rides use <strong>kurma only</strong> (no gels/bars): ~<strong>6–8 g</strong> per medium pitted kurma.</span>
+        </div>
+        <div class="form-row" id="bikeTrainIndoorInfoRow">
+          <label>Indoor Fueling Mode</label>
+          <input type="text" value="100% Liquid Energy Drink (No solids needed)" readonly style="color:#38bdf8; font-weight:600;" />
+          <span class="hint">All session carbs dissolved directly into your DIY energy drink recipe below.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="output-box">
+      <div class="output-grid" id="bikeTrainStatsGrid">
+        <div class="stat">
+          <div class="label">Total Bike Carbs</div>
+          <div class="value" id="out9_bikeTrainCarbs">98 g</div>
+          <div class="sub" id="out9_formula">65 g/hr &times; 1.50 hrs</div>
+        </div>
+        <div class="stat">
+          <div class="label" id="out10_bikeTrainLabel">Energy Drink Carbs</div>
+          <div class="value" id="out10_bikeTrainUnits">98 g</div>
+          <div class="sub" id="out10_bikeTrainPack">100% dissolved in DIY drink</div>
+        </div>
+        <div class="stat">
+          <div class="label" id="out11_bikeTrainLabel">Sipping Interval</div>
+          <div class="value" id="out11_bikeTrainMins">15.0 min</div>
+          <div class="sub" id="out11_bikeTrainSub">Sip steadily every 15 mins</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HYDRATION RECIPE D -->
+    <div class="hydration-card">
+      <h4>
+        <span id="hydD_title">DIY Hydration Prep — Indoor Energy Drink Recipe (100% Liquid Fuel)</span>
+        <span class="badge cyan" id="hydD_volBadge">Total Fluid: 1,200 ml (8.1% carb mix)</span>
+      </h4>
+      <div class="recipe-grid" id="hydD_grid"></div>
+      <div class="hint" style="margin-top:8px; color:#cbd5e1;" id="hydD_note"></div>
+    </div>
+  </div>
+
+  <!-- SECTION E: RUN TRAINING SESSIONS (KURMA FUELING) -->
+  <div class="card" id="secE">
+    <h2>
+      <span class="section-title"><span class="section-dot"></span>E) Run Training Sessions (Kurma / Dates Fueling)</span>
+      <span class="badge">Gut Training &amp; Whole Food</span>
+    </h2>
+    <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">
+      <strong>Formula:</strong> Duration (hrs) = <code>(Distance (km) &times; Pace (min/km)) &divide; 60</code>. Total Carbs = <code>Carbs/hr &times; Duration</code>.
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <div class="form-row">
+          <label for="runTrainCarbsHr">Target Carbs per Hour (g/hr)</label>
+          <input type="number" id="runTrainCarbsHr" value="60" min="15" max="110" step="5" oninput="recalculateAll()" />
+          <span class="hint">Recommended: 60–90 g/hr (or ~45–60 g/hr for moderate training runs).</span>
+        </div>
+        <div class="form-row">
+          <label for="runTrainDist">Training Run Distance (km)</label>
+          <input type="number" id="runTrainDist" value="12" min="1" max="100" step="0.5" oninput="recalculateAll()" />
+        </div>
+      </div>
+      <div>
+        <div class="form-row">
+          <label for="runTrainPace">Average Pace (mins / km — format MM:SS)</label>
+          <input type="text" id="runTrainPace" value="6:00" placeholder="e.g. 5:45" oninput="recalculateAll()" />
+          <span class="hint" id="runTrainDurationHint">Est. Run Time: 1 hr 12 min (72 mins)</span>
+        </div>
+        <div class="form-row">
+          <label for="kurmaCarbs">Carbs per Kurma / Date (g)</label>
+          <input type="number" id="kurmaCarbs" value="7" min="4" max="25" step="0.5" oninput="recalculateAll()" />
+          <span class="hint">Recommended: <strong>6–8 g</strong> per medium pitted kurma (Medjool is ~15–18g).</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="output-box">
+      <div class="output-grid">
+        <div class="stat">
+          <div class="label">Total Run Carbs</div>
+          <div class="value" id="out12_runTrainCarbs">72 g</div>
+          <div class="sub" id="out12_formula">60 g/hr &times; 1.20 hrs</div>
+        </div>
+        <div class="stat">
+          <div class="label">Number of Kurma</div>
+          <div class="value" id="out13_kurmaCount">10.3 pcs</div>
+          <div class="sub" id="out13_kurmaPack">Pack 11 pitted kurma</div>
+        </div>
+        <div class="stat">
+          <div class="label">Feeding Interval</div>
+          <div class="value" id="out14_kurmaMins">7.0 min</div>
+          <div class="sub" id="out14_batchTip">Or 2 kurma every ~14 mins</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HYDRATION RECIPE E -->
+    <div class="hydration-card">
+      <h4>
+        <span>DIY Hydration Prep — Run Training Belt / Handheld Flask</span>
+        <span class="badge cyan" id="hydE_volBadge">Total Fluid: 800 ml (Soft Flask / Belt)</span>
+      </h4>
+      <div class="recipe-grid" id="hydE_grid"></div>
+      <div class="hint" style="margin-top:8px; color:#cbd5e1;" id="hydE_note"></div>
+    </div>
+
+    <div class="note-banner">
+      <strong>Practical Kurma Tip:</strong> Pit your kurma before running and store them in a small zip-lock bag. Taking <strong>2–3 kurma together every 15–20 minutes</strong> with a sip of your lime-salt drink is much easier than eating 1 piece every 6–7 minutes. (Switch to low-fiber gels on race day).
+    </div>
+  </div>
+
+
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="form-row">
+          <label for="runHoursBefore">Hours Before Run Training</label>
+          <input type="number" id="runHoursBefore" value="1.5" min="0.5" max="4.0" step="0.5" oninput="recalculateAll()" />
+          <span class="hint">Scales pre-run food &amp; sipping drink based on hours before start.</span>
+        </div>
+        <div class="output-box" style="margin-top:0;">
+          <div class="output-grid">
+            <div class="stat">
+              <div class="label">Pre-Run Carbs</div>
+              <div class="value" id="outE_preCarbs">90 g</div>
+              <div class="sub" id="outE_preFormula">60 g/hr &times; 1.5 hr before</div>
+            </div>
+            <div class="stat">
+              <div class="label">Pre-Run Sip Bottle</div>
+              <div class="value" id="outE_preSipMl">375 ml</div>
+              <div class="sub" id="outE_preSipSub">Sip steadily before run</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-box">
+        <h3>Pre-Run Food Menu (<span id="menuE_preHoursLabel">1.5</span> hrs before start)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Timing</th>
+              <th>Food &amp; Fueling Menu</th>
+              <th>Approx. Carbs</th>
+            </tr>
+          </thead>
+          <tbody id="menuE_preBody"></tbody>
+        </table>
+      </div>
+
+      <div class="hydration-card">
+        <h4>
+          <span>Pre-Run Sipping Drink Recipe (Before Training Starts)</span>
+          <span class="badge cyan" id="hydE_preBadge">375 ml Pre-Run Bottle</span>
+        </h4>
+        <div class="recipe-grid" id="hydE_preGrid"></div>
+        <div class="hint" style="margin-top:8px; color:#cbd5e1;" id="hydE_preNote"></div>
+      </div>
+
+  </div>
+
+  <!-- SECTION F: SWIM TRAINING SESSIONS -->
+  <div class="card" id="secF">
+    <h2>
+      <span class="section-title"><span class="section-dot"></span>F) Swim Training Sessions (Drink Only + Pre-Swim Bread)</span>
+      <span class="badge cyan">No Kurma &bull; Pool-Deck Bottle</span>
+    </h2>
+    <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">
+      <strong>Formula:</strong> Duration (hrs) = <code>(Distance (km) &times; 10 &times; Pace (min/100m)) &divide; 60</code>. Liquid-only fueling during swim (no kurma). Pre-swim carbs = <code>Hours Before &times; Carbs/hr</code>.
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <div class="form-row">
+          <label for="swimTrainPace">Average Swim Pace (mins:secs / 100m — format MM:SS)</label>
+          <input type="text" id="swimTrainPace" value="2:12" placeholder="e.g. 2:00 (per 100m)" oninput="recalculateAll()" />
+          <span class="hint" id="swimDurationHint">Est. Swim Time: 1 hr 06 min (66 mins)</span>
+        </div>
+        <div class="form-row">
+          <label for="swimTrainDist">Swim Distance (km)</label>
+          <input type="number" id="swimTrainDist" value="3.0" min="0.2" max="15" step="0.1" oninput="recalculateAll()" />
+          <span class="hint">Pool or open-water training distance in km (e.g. 2.0 km = 2,000 m).</span>
+        </div>
+      </div>
+      <div>
+        <div class="form-row">
+          <label for="swimTrainCarbsHr">Target Carbs per Hour (g/hr)</label>
+          <input type="number" id="swimTrainCarbsHr" value="45" min="15" max="100" step="5" oninput="recalculateAll()" />
+          <span class="hint">Used for both during-swim drink &amp; pre-swim white bread calculation.</span>
+        </div>
+        <div class="form-row">
+          <label for="swimHoursBefore">Hours Before Swim</label>
+          <input type="number" id="swimHoursBefore" value="1.0" min="0.5" max="4.0" step="0.5" oninput="recalculateAll()" />
+          <span class="hint">Number of hours before entering the pool (e.g. 1.0 hr).</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="output-box">
+      <div class="output-grid">
+        <div class="stat">
+          <div class="label">Pre-Swim Carbs Needed</div>
+          <div class="value" id="out15_swimPreCarbs">45 g</div>
+          <div class="sub" id="out15_swimPreFormula">45 g/hr &times; 1.0 hr before</div>
+        </div>
+        <div class="stat">
+          <div class="label">White Bread &amp; Jam</div>
+          <div class="value" id="out16_swimBread">1.8 slices</div>
+          <div class="sub" id="out16_swimBreadSub">~2 slices white bread + 2 tbsp jam</div>
+        </div>
+        <div class="stat">
+          <div class="label">During-Swim Drink Carbs</div>
+          <div class="value" id="out17_swimDuringCarbs">50 g</div>
+          <div class="sub" id="out17_swimFreq">Sip every 15–20 mins at wall</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HYDRATION RECIPE F -->
+    <div class="hydration-card">
+      <h4>
+        <span>DIY Hydration Prep — Pool-Deck Carb Drink (No Kurma)</span>
+        <span class="badge cyan" id="hydF_volBadge">Total Fluid: 700 ml (Pool-Deck Bottle)</span>
+      </h4>
+      <div class="recipe-grid" id="hydF_grid"></div>
+      <div class="hint" style="margin-top:8px; color:#cbd5e1;" id="hydF_note"></div>
+    </div>
+  </div>
+
+
+      <div class="menu-box">
+        <h3>Pre-Swim Food Menu (<span id="menuF_preHoursLabel">1.0</span> hr before start)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Timing</th>
+              <th>Food &amp; Fueling Menu</th>
+              <th>Approx. Carbs</th>
+            </tr>
+          </thead>
+          <tbody id="menuF_preBody"></tbody>
+        </table>
+      </div>
+
+      <div class="hydration-card">
+        <h4>
+          <span>Pre-Swim Sipping Drink Recipe (Before Entering Pool)</span>
+          <span class="badge cyan" id="hydF_preBadge">300 ml Pre-Swim Bottle</span>
+        </h4>
+        <div class="recipe-grid" id="hydF_preGrid"></div>
+        <div class="hint" style="margin-top:8px; color:#cbd5e1;" id="hydF_preNote"></div>
+      </div>
+
+  </div>
+<footer>
+    Works 100% offline &bull; Designed for Triathlon &amp; Ironman Endurance Preparation &bull; Click <strong>Print / Save PDF</strong> above for a clean race-week handout.
+  </footer>
+</div>
+
+<script>
+
+function openEventCalendar() {
+  const el = document.getElementById("planDate");
+  if (!el) return;
+  if (typeof el.showPicker === "function") {
+    el.showPicker();
+  } else {
+    el.focus();
+    el.click();
+  }
+}
+
+function formatDuration(hours) {
+  if (!isFinite(hours) || hours <= 0) return "0 mins";
+  const totalMins = Math.round(hours * 60);
+  const h = Math.floor(totalMins / 60);
+  const m = totalMins % 60;
+  return h > 0 ? `${h} hr ${m} min (${totalMins} mins)` : `${m} mins`;
+}
+
+function parsePaceToMinutes(paceStr) {
+  if (!paceStr) return 0;
+  const parts = String(paceStr).trim().split(":");
+  if (parts.length === 2) {
+    const m = parseFloat(parts[0]) || 0;
+    const s = parseFloat(parts[1]) || 0;
+    return m + s / 60;
+  }
+  return parseFloat(parts[0]) || 0;
+}
+
+function formatRunPace(kmh) {
+  if (!isFinite(kmh) || kmh <= 0) return "";
+  const minPerKm = 60 / kmh;
+  const mins = Math.floor(minPerKm);
+  const secs = Math.round((minPerKm - mins) * 60);
+  return `${mins}:${secs < 10 ? "0" : ""}${secs} /km`;
+}
+
+function gramsToTspSalt(g) {
+  const tsp = g / 5.5;
+  if (tsp < 0.2) return "~1/8 tsp (2 pinches)";
+  if (tsp < 0.32) return "~1/4 tsp";
+  if (tsp < 0.44) return "~3/8 tsp";
+  if (tsp < 0.62) return "~1/2 tsp";
+  if (tsp < 0.85) return "~3/4 tsp";
+  return `~${tsp.toFixed(1)} tsp`;
+}
+
+function gramsToTbspSugar(g) {
+  const tbsp = g / 12.5;
+  return `${tbsp.toFixed(1)} tbsp`;
+}
+
+function renderRecipeGrid(elementId, items) {
+  document.getElementById(elementId).innerHTML = items.map(it => `
+    <div class="recipe-item">
+      <div class="r-lbl">${it.label}</div>
+      <div class="r-val">${it.val}</div>
+      <div class="r-sub">${it.sub}</div>
+    </div>
+  `).join("");
+}
+
+function recalculateAll() {
+  const weight = parseFloat(document.getElementById("weight").value) || 0;
+  const fiberPref = document.getElementById("fiberPref").value;
+  const sweatRate = document.getElementById("sweatRate").value;
+
+  let mlPerHr = 650;
+  let saltPerL = 1.5;
+  if (sweatRate === "heavy") { mlPerHr = 800; saltPerL = 2.0; }
+  if (sweatRate === "cool") { mlPerHr = 500; saltPerL = 1.2; }
+
+  // SECTION A: 2 DAYS BEFORE
+  const loadPerKg = parseFloat(document.getElementById("loadPerKg").value) || 0;
+  const dailyCarbs = Math.round(weight * loadPerKg);
+  const minLoad = Math.round(weight * 8);
+  const maxLoad = Math.round(weight * 10);
+
+  document.getElementById("out1_dailyCarbs").textContent = `${dailyCarbs} g`;
+  document.getElementById("out1_range").textContent = `Range (8–10g/kg): ${minLoad}–${maxLoad} g`;
+  document.getElementById("out1_twoDay").textContent = `${(dailyCarbs * 2).toLocaleString()} g`;
+  document.getElementById("menuA_total").textContent = dailyCarbs;
+
+  const scaleA = dailyCarbs > 0 ? dailyCarbs / 660 : 1;
+  const bfastA = Math.round(145 * scaleA);
+  const lunchA = Math.round(175 * scaleA);
+  const dinnerA = Math.round(175 * scaleA);
+  const snackA = dailyCarbs - (bfastA + lunchA + dinnerA);
+
+  const riceCupsLunch = (3 * scaleA).toFixed(1);
+  const breadSlicesA = Math.max(2, Math.round(4 * scaleA));
+
+  const menuARows = [
+    {
+      meal: "Breakfast",
+      desc: fiberPref === "low_fiber"
+        ? `1 Roti Telur + 1 Teh Tarik + ${Math.max(1, Math.round(2 * scaleA))} slices white bread with honey`
+        : `${breadSlicesA} slices white bread with jam/honey + 1–2 ripe bananas + 1 glass Milo`,
+      carbs: `${bfastA} g`
+    },
+    {
+      meal: "Lunch",
+      desc: `~${riceCupsLunch} cups cooked white rice + lean chicken (or chicken & char siew) + 1 sweet drink / iced coffee`,
+      carbs: `${lunchA} g`
+    },
+    {
+      meal: "Dinner",
+      desc: `~${riceCupsLunch} cups cooked white rice + steamed/grilled fish + 1 glass fruit juice`,
+      carbs: `${dinnerA} g`
+    },
+    {
+      meal: "Snacks (Pre/Post Session)",
+      desc: fiberPref === "low_fiber"
+        ? `2 soft white buns + ${Math.max(1, Math.round(2 * scaleA))} slices white bread with honey + 500–750ml isotonic/DIY drink`
+        : `2 buns + 2 ripe bananas + 500ml sports/DIY drink + bread with honey`,
+      carbs: `${snackA} g`
+    }
+  ];
+
+  document.getElementById("menuA_body").innerHTML = menuARows.map(r => `
+    <tr>
+      <td><strong>${r.meal}</strong></td>
+      <td>${r.desc}</td>
+      <td><strong>${r.carbs}</strong></td>
+    </tr>
+  `).join("");
+
+  const hydA_salt = (1.5 * saltPerL).toFixed(1);
+  const hydA_sugar = 85;
+  const hydA_lime = 3;
+  renderRecipeGrid("hydA_grid", [
+    { label: "Water", val: "1,500 ml (1.5 L)", sub: "Split into 3 × 500ml bottles" },
+    { label: "Celtic / Sea Salt", val: `${hydA_salt} g`, sub: gramsToTspSalt(parseFloat(hydA_salt)) },
+    { label: "Sugar", val: `${hydA_sugar} g`, sub: `${gramsToTbspSugar(hydA_sugar)} (~90g total carbs)` },
+    { label: "Fresh Lime Juice", val: `${hydA_lime} tbsp (45 ml)`, sub: "~1.5–2 whole calamansi/limes" }
+  ]);
+  document.getElementById("hydA_note").textContent =
+    "How to use: Replaces store-bought isotonic drinks in your pre-race menu (~30g carbs per 500ml bottle) while pre-loading sodium with Celtic salt the day and night before your race.";
+
+  // SECTION B: RACE MORNING
+  const preCarbsPerKgHr = parseFloat(document.getElementById("preCarbsPerKgHr").value) || 0;
+  const hoursBefore = parseFloat(document.getElementById("hoursBefore").value) || 0;
+  const totalPreCarbs = Math.round(preCarbsPerKgHr * weight * hoursBefore);
+
+  const splitEnabled = hoursBefore >= 2.5;
+  const win1Carbs = splitEnabled ? Math.round(totalPreCarbs * 0.75) : totalPreCarbs;
+  const win2Carbs = splitEnabled ? totalPreCarbs - win1Carbs : 0;
+
+  document.getElementById("out2_preCarbs").textContent = `${totalPreCarbs} g`;
+  document.getElementById("out2_formula").textContent = `${preCarbsPerKgHr} g × ${weight} kg × ${hoursBefore} hrs`;
+  document.getElementById("out2_win1").textContent = `${win1Carbs} g`;
+  document.getElementById("out2_win2").textContent = splitEnabled ? `${win2Carbs} g` : "0 g (Single feeding)";
+
+  const scaleB = totalPreCarbs > 0 ? totalPreCarbs / 259 : 1;
+  const toastSlices = Math.max(2, Math.round(5 * scaleB));
+  const honeyTbsp = (2.5 * scaleB).toFixed(1);
+
+  let menuBRows = [];
+  if (splitEnabled) {
+    menuBRows = [
+      {
+        time: `Upon Waking (${hoursBefore} hrs before)`,
+        desc: fiberPref === "low_fiber"
+          ? `${toastSlices} slices white toast + ${honeyTbsp} tbsp honey/seedless jam + 1 plain white bun + water`
+          : `${Math.max(2, Math.round(4 * scaleB))} slices white toast + ${honeyTbsp} tbsp honey + 1 ripe banana + 1 plain bun`,
+        carbs: `~${win1Carbs} g`
+      },
+      {
+        time: "In Car / Transition (~2 hrs before)",
+        desc: fiberPref === "low_fiber"
+          ? `1 soft white bun with honey/jam + 500ml DIY Race-Morning Drink (below)`
+          : `1 ripe banana + 1 plain bread roll + 500ml DIY Race-Morning Drink (below)`,
+        carbs: `~${win2Carbs} g`
+      },
+      {
+        time: "Final 60 mins before Swim Start",
+        desc: "Stop all solid food. Finish final sips of water or light electrolyte drink 30–45 mins before gun.",
+        carbs: "0–10 g"
+      }
+    ];
+  } else {
+    menuBRows = [
+      {
+        time: `Pre-Start Meal (${hoursBefore} hr(s) before Start)`,
+        desc: fiberPref === "low_fiber"
+          ? `${Math.max(2, Math.round(totalPreCarbs / 28))} slices white toast with honey/jam + 500ml DIY Race-Morning Drink`
+          : `${Math.max(1, Math.round(totalPreCarbs / 35))} slices white toast with honey + 1 ripe banana + 500ml DIY Race-Morning Drink`,
+        carbs: `~${totalPreCarbs} g`
+      },
+      {
+        time: "Final 45–60 mins before Start",
+        desc: "Stop solid food. Small sips of water only.",
+        carbs: "0 g"
+      }
+    ];
+  }
+
+  document.getElementById("menuB_body").innerHTML = menuBRows.map(r => `
+    <tr>
+      <td><strong>${r.time}</strong></td>
+      <td>${r.desc}</td>
+      <td><strong>${r.carbs}</strong></td>
+    </tr>
+  `).join("");
+
+  const hydB_salt = (0.5 * saltPerL + 0.5).toFixed(1);
+  const hydB_sugar = 28;
+  const hydB_lime = 1;
+  renderRecipeGrid("hydB_grid", [
+    { label: "Water", val: "500 ml", sub: "1 standard cycling/sports bottle" },
+    { label: "Celtic / Sea Salt", val: `${hydB_salt} g`, sub: `${gramsToTspSalt(parseFloat(hydB_salt))} (pre-load)` },
+    { label: "Sugar", val: `${hydB_sugar} g`, sub: `${gramsToTbspSugar(hydB_sugar)} (~30g total carbs)` },
+    { label: "Fresh Lime Juice", val: `${hydB_lime} tbsp (15 ml)`, sub: "~1/2 lime for clean citrus taste" }
+  ]);
+  document.getElementById("hydB_note").textContent =
+    "How to use: Mix the night before and chill in the fridge. Sip gradually from waking through your drive to transition to top off plasma volume and deliver ~30g fast-absorbing carbs.";
+
+  // SECTION C: DURING RACE (BIKE 2x700ml + WATER STATIONS; RUN PACE MM:SS + AID STATIONS)
+  const bikeCarbsHr = parseFloat(document.getElementById("bikeCarbsHr").value) || 0;
+  const bikeDist = parseFloat(document.getElementById("bikeDist").value) || 0;
+  const bikeSpeed = parseFloat(document.getElementById("bikeSpeed").value) || 0;
+  const bikeGelCarbs = parseFloat(document.getElementById("bikeGelCarbs").value) || 1;
+  const bikeStations = Math.max(0, Math.round(parseFloat(document.getElementById("bikeStations").value) || 0));
+
+  const bikeHours = bikeSpeed > 0 ? bikeDist / bikeSpeed : 0;
+  const bikeTotalCarbs = bikeCarbsHr * bikeHours;
+  const bikeGels = bikeGelCarbs > 0 ? bikeTotalCarbs / bikeGelCarbs : 0;
+  const bikeMinsPerGel = bikeGels > 0 ? (bikeHours * 60) / bikeGels : 0;
+
+  const bikeStationSpacingKm = bikeStations > 0 ? bikeDist / (bikeStations + 1) : 0;
+  const bikeStationSpacingMins = bikeStations > 0 ? (bikeHours * 60) / (bikeStations + 1) : 0;
+  document.getElementById("bikeStationHint").textContent = bikeStations > 0
+    ? `Est. spacing: ~${bikeStationSpacingKm.toFixed(1)} km (~${Math.round(bikeStationSpacingMins)} min) between stations`
+    : "No aid stations — self-supported ride";
+
+  document.getElementById("bikeDurationHint").textContent = `Est. Bike Time: ${formatDuration(bikeHours)}`;
+  document.getElementById("out3_bikeCarbs").textContent = `${Math.round(bikeTotalCarbs)} g`;
+  document.getElementById("out4_bikeGels").textContent = bikeGels.toFixed(1);
+  document.getElementById("out4_bikeGelsRound").textContent = `Pack ${Math.ceil(bikeGels)} gels`;
+  document.getElementById("out5_bikeMins").textContent = bikeGels > 0 ? `${bikeMinsPerGel.toFixed(1)} min` : "—";
+
+  const runCarbsHr = parseFloat(document.getElementById("runCarbsHr").value) || 0;
+  const runDist = parseFloat(document.getElementById("runDist").value) || 0;
+  const runPaceStr = document.getElementById("runPace").value || "5:30";
+  const runGelCarbs = parseFloat(document.getElementById("runGelCarbs").value) || 1;
+  const runStations = Math.max(0, Math.round(parseFloat(document.getElementById("runStations").value) || 0));
+
+  const runPaceMinPerKm = parsePaceToMinutes(runPaceStr);
+  const runHours = runPaceMinPerKm > 0 ? (runDist * runPaceMinPerKm) / 60 : 0;
+  const runTotalCarbs = runCarbsHr * runHours;
+  const runGels = runGelCarbs > 0 ? runTotalCarbs / runGelCarbs : 0;
+  const runMinsPerGel = runGels > 0 ? (runHours * 60) / runGels : 0;
+
+  const runStationSpacingKm = runStations > 0 ? runDist / (runStations + 1) : 0;
+  const runStationSpacingMins = runStations > 0 ? (runHours * 60) / (runStations + 1) : 0;
+  document.getElementById("runStationHint").textContent = runStations > 0
+    ? `Est. spacing: ~${runStationSpacingKm.toFixed(1)} km (~${Math.round(runStationSpacingMins)} min) between stations`
+    : "No aid stations — self-supported run";
+
+  document.getElementById("runDurationHint").textContent = `Est. Run Time: ${formatDuration(runHours)}`;
+  document.getElementById("out6_runCarbs").textContent = `${Math.round(runTotalCarbs)} g`;
+  document.getElementById("out7_runGels").textContent = runGels.toFixed(1);
+  document.getElementById("out7_runGelsRound").textContent = `Pack ${Math.ceil(runGels)} gels`;
+  document.getElementById("out8_runMins").textContent = runGels > 0 ? `${runMinsPerGel.toFixed(1)} min` : "—";
+
+  const totalCarbs = Math.round(bikeTotalCarbs + runTotalCarbs);
+  const totalGels = bikeGels + runGels;
+  const totalHours = bikeHours + runHours;
+  const totMins = Math.round(totalHours * 60);
+
+  document.getElementById("totalRaceCarbs").textContent = `${totalCarbs} g`;
+  document.getElementById("totalRaceGels").textContent = `${totalGels.toFixed(1)} packs`;
+  document.getElementById("totalRaceGelsCarry").textContent = `Carry ${Math.ceil(totalGels) + 1} packs (incl. 1 spare)`;
+  document.getElementById("totalRaceTime").textContent = `${Math.floor(totMins / 60)}h ${totMins % 60}m`;
+
+  // Bike Hydration: Total Energy Drink Needed + Refill (if > 1,400 ml) + Fresh Water (aid stations only)
+  const bikeTotalFluidMl = Math.round((bikeHours * mlPerHr) / 50) * 50;
+  // Split total bike fluid: ~70% energy drink (from bottles + refill), ~30% fresh water (aid stations only)
+  const bikeFreshWaterTotalMl = bikeStations > 0 ? Math.round((bikeTotalFluidMl * 0.30) / 50) * 50 : 0;
+  const bikeEnergyDrinkTotalMl = Math.max(0, bikeTotalFluidMl - bikeFreshWaterTotalMl);
+
+  const bottlesPrep = bikeEnergyDrinkTotalMl <= 700 ? 1 : 2;
+  const prepVolMl = bottlesPrep * 700;
+  const prepLiters = prepVolMl / 1000;
+  const needRefill = bikeEnergyDrinkTotalMl > 1400;
+  const extraRefillMl = Math.max(0, bikeEnergyDrinkTotalMl - 1400);
+
+  const hydC_salt = (prepLiters * saltPerL).toFixed(1);
+  const hydC_sugar = Math.round(prepLiters * 30);
+  const hydC_lime = Math.max(1, Math.round(prepLiters * 2));
+
+  let bottleStatus = needRefill
+    ? `Total: ${bikeTotalFluidMl} ml | Carry 2×700 ml + Refill ${extraRefillMl} ml`
+    : `Total: ${bikeTotalFluidMl} ml | Carry ${bottlesPrep}×700 ml (No Refill)`;
+  document.getElementById("hydC_volBadge").textContent = bottleStatus;
+
+  const bikeWaterFreqMins = 20;
+  const bikeIdealWaterStops = Math.max(1, Math.round((bikeHours * 60) / bikeWaterFreqMins));
+  const bikeStopInterval = bikeStations > 0 ? Math.max(1, Math.round(bikeStations / Math.max(1, bikeIdealWaterStops))) : 0;
+  const bikeActualWaterStops = bikeStations > 0 ? Math.ceil(bikeStations / bikeStopInterval) : 0;
+  const bikeFreshWaterPerStopMl = bikeActualWaterStops > 0 ? Math.round((bikeFreshWaterTotalMl / bikeActualWaterStops) / 25) * 25 : 0;
+
+  let bikeRefillMlPerStop = 0;
+  let bikeRefillStopsNeeded = 0;
+  if (needRefill && bikeStations > 0) {
+    bikeRefillStopsNeeded = Math.min(bikeStations, Math.ceil(extraRefillMl / 700));
+    bikeRefillMlPerStop = Math.round((extraRefillMl / bikeRefillStopsNeeded) / 50) * 50;
+  }
+
+  // Build bike station-by-station table
+  let bikeTableHtml = "";
+  if (bikeStations > 0) {
+    let remainingRefill = extraRefillMl;
+    let remainingWater = bikeFreshWaterTotalMl;
+    let rows = "";
+    for (let i = 1; i <= bikeStations; i++) {
+      const kmMark = (i * bikeStationSpacingKm).toFixed(1);
+      const minMark = Math.round(i * bikeStationSpacingMins);
+      const shouldWater = remainingWater > 0 && ((i % bikeStopInterval === 0) || (bikeStations <= bikeIdealWaterStops) || (i === bikeStations && remainingWater > 0));
+      const shouldRefill = needRefill && remainingRefill > 0 && (i % Math.max(1, Math.floor(bikeStations / bikeRefillStopsNeeded)) === 0 || i === bikeStations);
+      let action = "Skip station (ride through)";
+      let waterTxt = "0 ml";
+      let refillTxt = "0 ml";
+      if (shouldWater || shouldRefill) {
+        parts = [];
+        if (shouldWater) {
+          const takeW = Math.min(remainingWater, Math.max(50, bikeFreshWaterPerStopMl));
+          waterTxt = `~${takeW} ml`;
+          remainingWater = Math.max(0, remainingWater - takeW);
+          parts.push("Drink fresh water");
+        }
+        if (shouldRefill) {
+          const takeRefill = Math.min(700, Math.round(remainingRefill / 50) * 50);
+          refillTxt = `+${takeRefill} ml`;
+          remainingRefill = Math.max(0, remainingRefill - takeRefill);
+          parts.push("Refill energy drink");
+        }
+        action = parts.join(" + ");
+      }
+      rows += `<tr><td><strong>Station ${i}</strong> (~${kmMark} km / ${minMark} min)</td><td>${action}</td><td>${waterTxt}</td><td>${refillTxt}</td></tr>`;
+    }
+    bikeTableHtml = `<table><thead><tr><th>Bike Station</th><th>Suggested Action</th><th>Fresh Water (Aid Station Only)</th><th>Energy Drink Refill</th></tr></thead><tbody>${rows}</tbody></table>`;
+  } else {
+    bikeTableHtml = `<div class="hint">No bike drink stations entered — all ${bikeTotalFluidMl} ml must be carried on your bike.</div>`;
+  }
+  document.getElementById("bikeStationTableWrap").innerHTML = bikeTableHtml;
+
+  renderRecipeGrid("hydC_grid", [
+    { label: "Total Energy Drink Needed", val: `~${bikeEnergyDrinkTotalMl} ml`, sub: `Carry ${bottlesPrep}×700 ml (${prepVolMl} ml) on bike` },
+    { label: "Energy Drink Refill Needed", val: needRefill ? `+${extraRefillMl} ml` : "0 ml (None)", sub: needRefill ? `Refill at ${bikeRefillStopsNeeded} station(s) (~${bikeRefillMlPerStop} ml each)` : "Your bottles cover full bike leg" },
+    { label: "Total Fresh Water Needed", val: `~${bikeFreshWaterTotalMl} ml`, sub: bikeStations > 0 ? `Aid stations only (~${bikeFreshWaterPerStopMl} ml/stop)` : "No aid stations available" },
+    { label: "DIY Mix (For Carried Bottles)", val: `${hydC_salt}g salt / ${hydC_sugar}g sugar`, sub: `${gramsToTspSalt(parseFloat(hydC_salt))} + ${gramsToTbspSugar(hydC_sugar)} + ${hydC_lime} tbsp lime` }
+  ]);
+  document.getElementById("hydC_note").textContent =
+    needRefill
+      ? `Bike Summary: Total fluid needed is ~${bikeTotalFluidMl} ml (${bikeEnergyDrinkTotalMl} ml energy drink + ${bikeFreshWaterTotalMl} ml fresh water). Pack 2×700 ml bottles (${prepVolMl} ml), refill +${extraRefillMl} ml energy drink at aid station(s), and drink ~${bikeFreshWaterTotalMl} ml fresh water from aid stations only.`
+      : `Bike Summary: Total fluid needed is ~${bikeTotalFluidMl} ml (${bikeEnergyDrinkTotalMl} ml energy drink + ${bikeFreshWaterTotalMl} ml fresh water). Pack ${bottlesPrep}×700 ml bottle(s) (${prepVolMl} ml) — no energy drink refill needed. Drink ~${bikeFreshWaterTotalMl} ml fresh water from aid stations only.`;
+
+  // Run Aid Station Plan (Both Energy Drink & Fresh Water from aid stations only)
+  const runEnergyFreqMins = runGels > 0 ? Math.max(15, Math.round(runMinsPerGel)) : 20;
+  const runTotalFluidMl = Math.round((runHours * (mlPerHr * 0.85)) / 50) * 50;
+  const runEnergyDrinkTotalMl = Math.round((runTotalFluidMl * 0.45) / 50) * 50;
+  const runFreshWaterTotalMl = Math.max(0, runTotalFluidMl - runEnergyDrinkTotalMl);
+
+  const runWaterFreqMins = sweatRate === "heavy" ? 15 : (sweatRate === "cool" ? 25 : 20);
+  const runIdealStops = Math.max(1, Math.round((runHours * 60) / runWaterFreqMins));
+  const runStopEvery = runStations > 0 ? Math.max(1, Math.round(runStations / Math.max(1, runIdealStops))) : 0;
+  const runActualWaterStops = runStations > 0 ? Math.ceil(runStations / runStopEvery) : 0;
+  const runWaterPerStopMl = runActualWaterStops > 0 ? Math.round((runFreshWaterTotalMl / runActualWaterStops) / 25) * 25 : 0;
+
+  const runEnergyStopsIdeal = Math.max(1, Math.round((runHours * 60) / runEnergyFreqMins));
+  const runEnergyEvery = runStations > 0 ? Math.max(1, Math.round(runStations / Math.max(1, runEnergyStopsIdeal))) : 0;
+  const runActualEnergyStops = runStations > 0 ? Math.ceil(runStations / runEnergyEvery) : 0;
+  const runEnergyPerStopMl = runActualEnergyStops > 0 ? Math.round((runEnergyDrinkTotalMl / runActualEnergyStops) / 25) * 25 : 0;
+
+  document.getElementById("runAidBadge").textContent = `Total: ~${runTotalFluidMl} ml (Aid Stations Only)`;
+
+  // Build run station-by-station table
+  let runTableHtml = "";
+  if (runStations > 0) {
+    let remW = runFreshWaterTotalMl;
+    let remE = runEnergyDrinkTotalMl;
+    let rows = "";
+    for (let i = 1; i <= runStations; i++) {
+      kmMark = (i * runStationSpacingKm).toFixed(1);
+      minMark = Math.round(i * runStationSpacingMins);
+      const takeWater = remW > 0 && ((i % runStopEvery === 0) || (runStations <= runIdealStops) || (i === runStations && remW > 0));
+      const takeEnergy = remE > 0 && ((i % runEnergyEvery === 0) || (runStations <= runEnergyStopsIdeal) || (i === runStations && remE > 0));
+      let action = "Skip / run through";
+      let waterTxt = "0 ml";
+      let energyTxt = "0 ml";
+      if (takeWater || takeEnergy) {
+        parts = [];
+        if (takeEnergy) {
+          const eTake = Math.min(remE, Math.max(50, runEnergyPerStopMl));
+          energyTxt = `~${eTake} ml isotonic`;
+          remE = Math.max(0, remE - eTake);
+          parts.push("Energy drink");
+        }
+        if (takeWater) {
+          const wTake = Math.min(remW, Math.max(50, runWaterPerStopMl));
+          waterTxt = `~${wTake} ml`;
+          remW = Math.max(0, remW - wTake);
+          parts.push("Fresh water");
+        }
+        action = parts.join(" + ");
+      }
+      rows += `<tr><td><strong>Station ${i}</strong> (~${kmMark} km / ${minMark} min)</td><td>${action}</td><td>${waterTxt}</td><td>${energyTxt}</td></tr>`;
+    }
+    runTableHtml = `<table><thead><tr><th>Run Station</th><th>Suggested Action</th><th>Fresh Water (Aid Station Only)</th><th>Energy Drink (Aid Station Only)</th></tr></thead><tbody>${rows}</tbody></table>`;
+  } else {
+    runTableHtml = `<div class="hint">No run drink stations entered — adjust station count above to generate a stop-by-stop plan.</div>`;
+  }
+  document.getElementById("runStationTableWrap").innerHTML = runTableHtml;
+
+  renderRecipeGrid("runAid_grid", [
+    { label: "Total Run Fluid Needed", val: `~${runTotalFluidMl} ml`, sub: "100% from aid stations" },
+    { label: "Energy Drink (Aid Stations)", val: `~${runEnergyDrinkTotalMl} ml`, sub: runStations > 0 ? `~${runEnergyPerStopMl} ml every ${runEnergyEvery} stn(s)` : "No stations entered" },
+    { label: "Fresh Water (Aid Stations)", val: `~${runFreshWaterTotalMl} ml`, sub: runStations > 0 ? `~${runWaterPerStopMl} ml every ${runStopEvery} stn(s)` : "No stations entered" },
+    { label: "Total Gel / Carb Timing", val: `Every ~${runEnergyFreqMins} min`, sub: "Pair gel with fresh water cup" }
+  ]);
+  document.getElementById("runAid_note").textContent =
+    runStations > 0
+      ? `Run Summary (Aid Stations Only): Drink ~${runEnergyDrinkTotalMl} ml energy drink and ~${runFreshWaterTotalMl} ml fresh water (total ~${runTotalFluidMl} ml) across your ${runStations} aid station(s). Skip any station marked "Skip / run through".`
+      : `Run Summary: No bottle prep required. Enter the number of run aid stations above to see how much energy drink and fresh water to drink at each stop.`;
+
+  // SECTION D: BIKE TRAINING SESSIONS (2 CALC MODES + INDOOR/OUTDOOR)
+  const bikeTrainCalcMode = document.getElementById("bikeTrainCalcMode").value;
+  const bikeTrainEnv = document.getElementById("bikeTrainEnv").value;
+  const bikeTrainKurmaCarbs = parseFloat(document.getElementById("bikeTrainKurmaCarbs").value) || 7;
+
+  let bikeTrainHours = 0;
+  let bikeTrainTotalCarbs = 0;
+
+  if (bikeTrainCalcMode === "speed_dist") {
+    document.getElementById("bikeOpt1Inputs").style.display = "block";
+    document.getElementById("bikeOpt2Inputs").style.display = "none";
+    document.getElementById("bikeTrainSpeedRow").style.display = "flex";
+    document.getElementById("bikeTrainPowerHintRow").style.display = "none";
+    document.getElementById("bikeTrainFormulaDesc").innerHTML =
+      '<strong>Option 1 Formula:</strong> Duration (hrs) = <code>Distance (km) &divide; Speed (km/h)</code>. Total Carbs = <code>Carbs/hr &times; Duration</code>.';
+
+    const bikeTrainCarbsHr = parseFloat(document.getElementById("bikeTrainCarbsHr").value) || 0;
+    const bikeTrainDist = parseFloat(document.getElementById("bikeTrainDist").value) || 0;
+    const bikeTrainSpeed = parseFloat(document.getElementById("bikeTrainSpeed").value) || 0;
+
+    bikeTrainHours = bikeTrainSpeed > 0 ? bikeTrainDist / bikeTrainSpeed : 0;
+    bikeTrainTotalCarbs = bikeTrainCarbsHr * bikeTrainHours;
+    document.getElementById("bikeTrainDurationHint").textContent = `Est. Ride Time: ${formatDuration(bikeTrainHours)}`;
+    document.getElementById("out9_formula").textContent = `${bikeTrainCarbsHr} g/hr × ${bikeTrainHours.toFixed(2)} hrs`;
+  } else {
+    document.getElementById("bikeOpt1Inputs").style.display = "none";
+    document.getElementById("bikeOpt2Inputs").style.display = "block";
+    document.getElementById("bikeTrainSpeedRow").style.display = "none";
+    document.getElementById("bikeTrainPowerHintRow").style.display = "flex";
+    document.getElementById("bikeTrainFormulaDesc").innerHTML =
+      '<strong>Option 2 Formula:</strong> Total Carbs = <code>(Average Power &times; Hours Spent &times; 3.6 &times; 0.45) &divide; 4</code>.';
+
+    const avgPower = parseFloat(document.getElementById("bikeAvgPower").value) || 0;
+    const hoursSpent = parseFloat(document.getElementById("bikeHoursSpent").value) || 0;
+
+    bikeTrainHours = hoursSpent;
+    bikeTrainTotalCarbs = (avgPower * hoursSpent * 3.6 * 0.45) / 4;
+    const impliedRate = hoursSpent > 0 ? bikeTrainTotalCarbs / hoursSpent : 0;
+
+    document.getElementById("bikeTrainPowerDurDisplay").value = formatDuration(hoursSpent);
+    document.getElementById("bikeTrainPowerRateHint").textContent = `Implied Carb Rate: ~${Math.round(impliedRate)} g/hr`;
+    document.getElementById("out9_formula").textContent = `(${avgPower}W × ${hoursSpent}h × 3.6 × 0.45) ÷ 4`;
+  }
+
+  document.getElementById("out9_bikeTrainCarbs").textContent = `${Math.round(bikeTrainTotalCarbs)} g`;
+
+  const hydD_totalMl = Math.max(600, Math.round((bikeTrainHours * mlPerHr) / 100) * 100);
+  const hydD_totalLiters = hydD_totalMl / 1000;
+
+  if (bikeTrainEnv === "indoor") {
+    document.getElementById("bikeTrainKurmaRow").style.display = "none";
+    document.getElementById("bikeTrainIndoorInfoRow").style.display = "flex";
+
+    const hydD_salt = (hydD_totalLiters * saltPerL).toFixed(1);
+    const hydD_lime = Math.max(1, Math.round(hydD_totalLiters * 2));
+    const hydD_sugar = Math.max(0, Math.round(bikeTrainTotalCarbs - hydD_lime * 1.5));
+    const hydD_conc = hydD_totalMl > 0 ? ((bikeTrainTotalCarbs / hydD_totalMl) * 100).toFixed(1) : "0";
+
+    document.getElementById("out10_bikeTrainLabel").textContent = "Energy Drink Carbs";
+    document.getElementById("out10_bikeTrainUnits").textContent = `${Math.round(bikeTrainTotalCarbs)} g`;
+    document.getElementById("out10_bikeTrainPack").textContent = "100% dissolved in DIY drink";
+
+    document.getElementById("out11_bikeTrainLabel").textContent = "Sipping Interval";
+    document.getElementById("out11_bikeTrainMins").textContent = "15.0 min";
+    document.getElementById("out11_bikeTrainSub").textContent = `~${Math.round(hydD_totalMl / Math.max(1, bikeTrainHours * 4))} ml every 15 mins`;
+
+    document.getElementById("hydD_title").textContent = "DIY Hydration Prep — Indoor Energy Drink Recipe (100% Liquid Fuel)";
+    document.getElementById("hydD_volBadge").textContent = `Total Fluid: ${hydD_totalMl.toLocaleString()} ml (${hydD_conc}% carb mix)`;
+    renderRecipeGrid("hydD_grid", [
+      { label: "Water", val: `${hydD_totalMl.toLocaleString()} ml`, sub: `${Math.ceil(hydD_totalMl / 750)} bottle(s) for ${bikeTrainHours.toFixed(1)} hrs` },
+      { label: "Celtic / Sea Salt", val: `${hydD_salt} g`, sub: gramsToTspSalt(parseFloat(hydD_salt)) },
+      { label: "Sugar (100% Liquid Fuel)", val: `${hydD_sugar} g`, sub: `${gramsToTbspSugar(hydD_sugar)} (= ${Math.round(bikeTrainTotalCarbs)}g carbs)` },
+      { label: "Fresh Lime Juice", val: `${hydD_lime} tbsp (${hydD_lime * 15} ml)`, sub: "Cuts sweetness on trainer" }
+    ]);
+    document.getElementById("hydD_note").textContent =
+      `How to use (Indoor): Mix all ${Math.round(bikeTrainTotalCarbs)}g carbs (${hydD_sugar}g sugar + ${hydD_lime} tbsp lime + ${hydD_salt}g Celtic salt) into ${hydD_totalMl.toLocaleString()}ml water. No gels or solids needed—just sip every 15 minutes.`;
+  } else {
+    document.getElementById("bikeTrainKurmaRow").style.display = "flex";
+    document.getElementById("bikeTrainIndoorInfoRow").style.display = "none";
+
+    const halfMl = Math.round(hydD_totalMl / 2);
+    const halfLiters = halfMl / 1000;
+    const drinkCarbsTarget = Math.round(bikeTrainTotalCarbs * 0.5);
+    const kurmaCarbsTarget = Math.max(0, Math.round(bikeTrainTotalCarbs - drinkCarbsTarget));
+
+    hydD_salt = (halfLiters * saltPerL).toFixed(1);
+    hydD_lime = Math.max(1, Math.round(halfLiters * 2));
+    hydD_sugar = Math.max(0, Math.round(drinkCarbsTarget - hydD_lime * 1.5));
+    hydD_conc = halfMl > 0 ? ((drinkCarbsTarget / halfMl) * 100).toFixed(1) : "0";
+
+    const kurmaCount = bikeTrainKurmaCarbs > 0 ? kurmaCarbsTarget / bikeTrainKurmaCarbs : 0;
+    const kurmaMins = kurmaCount > 0 ? (bikeTrainHours * 60) / kurmaCount : 0;
+
+    document.getElementById("out10_bikeTrainLabel").textContent = "Kurma Needed (No Gels/Bars)";
+    document.getElementById("out10_bikeTrainUnits").textContent = `${kurmaCount.toFixed(1)} pcs`;
+    document.getElementById("out10_bikeTrainPack").textContent = `Pack ${Math.ceil(kurmaCount)} pitted kurma (~${kurmaCarbsTarget}g carbs)`;
+
+    document.getElementById("out11_bikeTrainLabel").textContent = "Kurma Feeding Interval";
+    document.getElementById("out11_bikeTrainMins").textContent = kurmaCount > 0 ? `${kurmaMins.toFixed(1)} min` : "—";
+    document.getElementById("out11_bikeTrainSub").textContent = kurmaCount > 0 ? `Or 2 kurma every ~${Math.round(kurmaMins * 2)} mins + water` : "—";
+
+    document.getElementById("hydD_title").textContent = "DIY Outdoor 2-Bottle Setup — 1/2 Energy Drink + 1/2 Plain Water";
+    document.getElementById("hydD_volBadge").textContent = `2 Bottles: ${halfMl}ml Energy Drink + ${halfMl}ml Plain Water`;
+    renderRecipeGrid("hydD_grid", [
+      { label: "Bottle 1: Energy Drink", val: `${halfMl} ml water`, sub: `${hydD_sugar}g sugar (${gramsToTbspSugar(hydD_sugar)}) + ${hydD_salt}g salt + ${hydD_lime} tbsp lime (${hydD_conc}%)` },
+      { label: "Bottle 2: Plain Water", val: `${halfMl} ml water`, sub: "100% plain water (palate rinse & head/neck cooling)" },
+      { label: "Solid Fuel: Kurma Only", val: `${Math.ceil(kurmaCount)} pitted kurma`, sub: `~${kurmaCarbsTarget}g carbs (no gels / no bars)` },
+      { label: "Drink + Kurma Split", val: `${drinkCarbsTarget}g + ${kurmaCarbsTarget}g`, sub: `Total = ${Math.round(bikeTrainTotalCarbs)}g carbs across ${bikeTrainHours.toFixed(1)} hrs` }
+    ]);
+    document.getElementById("hydD_note").textContent =
+      `How to use (Outdoor): Carry two bottles—Bottle 1 holds ${halfMl}ml DIY energy drink (${hydD_sugar}g sugar, ${hydD_salt}g Celtic salt, ${hydD_lime} tbsp lime = ~${drinkCarbsTarget}g carbs) and Bottle 2 holds ${halfMl}ml plain water. Eat ${Math.ceil(kurmaCount)} pitted kurma (~${kurmaCarbsTarget}g carbs) washed down with plain water—no gels or bars needed.`;
+  }
+
+  // SECTION E: RUN TRAINING SESSIONS (PACE MM:SS + KURMA)
+  const runTrainCarbsHr = parseFloat(document.getElementById("runTrainCarbsHr").value) || 0;
+  const runTrainDist = parseFloat(document.getElementById("runTrainDist").value) || 0;
+  const runTrainPaceStr = document.getElementById("runTrainPace").value || "6:00";
+  const kurmaCarbs = parseFloat(document.getElementById("kurmaCarbs").value) || 1;
+
+  runPaceMinPerKm = parsePaceToMinutes(runTrainPaceStr);
+  const runTrainHours = runPaceMinPerKm > 0 ? (runTrainDist * runPaceMinPerKm) / 60 : 0;
+  const runTrainTotalCarbs = runTrainCarbsHr * runTrainHours;
+  kurmaCount = kurmaCarbs > 0 ? runTrainTotalCarbs / kurmaCarbs : 0;
+  const kurmaMinsPerPiece = kurmaCount > 0 ? (runTrainHours * 60) / kurmaCount : 0;
+
+  document.getElementById("runTrainDurationHint").textContent = `Est. Run Time: ${formatDuration(runTrainHours)}`;
+  document.getElementById("out12_runTrainCarbs").textContent = `${Math.round(runTrainTotalCarbs)} g`;
+  document.getElementById("out12_formula").textContent = `${runTrainCarbsHr} g/hr × ${runTrainHours.toFixed(2)} hrs`;
+  document.getElementById("out13_kurmaCount").textContent = `${kurmaCount.toFixed(1)} pcs`;
+  document.getElementById("out13_kurmaPack").textContent = `Pack ${Math.ceil(kurmaCount)} pitted kurma`;
+  document.getElementById("out14_kurmaMins").textContent = kurmaCount > 0 ? `${kurmaMinsPerPiece.toFixed(1)} min` : "—";
+  document.getElementById("out14_batchTip").textContent = kurmaCount > 0 ? `Or 2 kurma every ~${Math.round(kurmaMinsPerPiece * 2)} mins` : "—";
+
+  const hydE_waterMl = Math.max(300, Math.round((runTrainHours * (mlPerHr * 0.85)) / 50) * 50);
+  const hydE_liters = hydE_waterMl / 1000;
+  const hydE_salt = (hydE_liters * saltPerL).toFixed(1);
+  const hydE_sugar = Math.round(hydE_liters * 25);
+  const hydE_lime = Math.max(1, Math.round(hydE_liters * 2));
+  document.getElementById("hydE_volBadge").textContent = `Total Fluid: ${hydE_waterMl.toLocaleString()} ml (Soft Flask / Belt)`;
+  renderRecipeGrid("hydE_grid", [
+    { label: "Water", val: `${hydE_waterMl.toLocaleString()} ml`, sub: `For ${runTrainHours.toFixed(1)} hr run` },
+    { label: "Celtic / Sea Salt", val: `${hydE_salt} g`, sub: gramsToTspSalt(parseFloat(hydE_salt)) },
+    { label: "Sugar (Light Rinse)", val: `${hydE_sugar} g`, sub: `${gramsToTbspSugar(hydE_sugar)} (~${hydE_sugar}g bonus carbs)` },
+    { label: "Fresh Lime Juice", val: `${hydE_lime} tbsp (${hydE_lime * 15} ml)`, sub: "Refreshing mouth rinse" }
+  ]);
+  document.getElementById("hydE_note").textContent =
+    `How to use: Use this light lime-salt mix to wash down your kurma every 15–20 mins. Because kurma provides dense whole-food sugars, keeping the drink light (~2.5% sugar) prevents stomach heaviness while running.`;
+
+
+  // PRE-RUN FOOD & SIPPING DRINK (SAME LOGIC AS B: 1.0 g/kg/hr * weight * hoursBefore)
+  const runHoursBefore = parseFloat(document.getElementById("runHoursBefore").value) || 0;
+  const runPreRate = preCarbsPerKgHr || 1.0;
+  const runPreCarbs = Math.round(runPreRate * weight * runHoursBefore);
+  const runSplit = runHoursBefore >= 2.5;
+  const runWin1 = runSplit ? Math.round(runPreCarbs * 0.75) : runPreCarbs;
+  const runWin2 = runSplit ? runPreCarbs - runWin1 : 0;
+
+  const runPreSipMl = Math.max(250, Math.min(500, Math.round((runHoursBefore * 160) / 50) * 50));
+  const runPreSipL = runPreSipMl / 1000;
+  const runPreSipSalt = (0.5 * saltPerL + 0.5).toFixed(1);
+  const runPreSipLime = Math.max(1, Math.round(runPreSipL * 2));
+  const runPreSipSugar = Math.max(15, Math.min(35, Math.round(runPreCarbs * 0.22)));
+  const runPreFoodCarbs = Math.max(0, runPreCarbs - runPreSipSugar);
+  const runPreSlices = Math.max(1, Math.round(runPreFoodCarbs / 25));
+
+  document.getElementById("outE_preCarbs").textContent = `${runPreCarbs} g`;
+  document.getElementById("outE_preFormula").textContent = `${runPreRate} g × ${weight} kg × ${runHoursBefore} hrs`;
+  document.getElementById("outE_preSipMl").textContent = `${runPreSipMl} ml`;
+  document.getElementById("outE_preSipSub").textContent = `~${runPreSipSugar}g carbs in sip drink`;
+  document.getElementById("menuE_preHoursLabel").textContent = runHoursBefore;
+
+  const breadJamCarbsPerSlice = 25;
+  const runTotalBreadSlices = Math.max(1, Math.ceil(runPreFoodCarbs / breadJamCarbsPerSlice));
+  const runJamTbsp = runTotalBreadSlices;
+  const runBreadMenuCarbs = runTotalBreadSlices * breadJamCarbsPerSlice;
+  const runPreRows = runSplit
+    ? [
+        { t: "Bread + Jam (Main)", f: `${Math.ceil(runTotalBreadSlices * 0.75)} slices white bread + ${Math.ceil(runJamTbsp * 0.75)} tbsp jam`, c: `~${Math.round(runBreadMenuCarbs * 0.75)} g` },
+        { t: "Bread + Jam (Top-Up)", f: `${Math.max(1, Math.floor(runTotalBreadSlices * 0.25))} slice(s) white bread + ${Math.max(1, Math.floor(runJamTbsp * 0.25))} tbsp jam`, c: `~${Math.round(runBreadMenuCarbs * 0.25)} g` }
+      ]
+    : [
+        { t: "Bread + Jam", f: `${runTotalBreadSlices} slice(s) white bread + ${runJamTbsp} tbsp jam`, c: `~${runBreadMenuCarbs} g` }
+      ];
+  document.getElementById("menuE_preBody").innerHTML = runPreRows
+    .map(r => `<tr><td><strong>${r.t}</strong></td><td>${r.f}</td><td><strong>${r.c}</strong></td></tr>`)
+    .join("");
+
+  document.getElementById("hydE_preBadge").textContent = `${runPreSipMl} ml Pre-Run Bottle`;
+  renderRecipeGrid("hydE_preGrid", [
+    { label: "Water", val: `${runPreSipMl} ml`, sub: "Sip from wake/prep until warm-up" },
+    { label: "Celtic / Sea Salt", val: `${runPreSipSalt} g`, sub: `${gramsToTspSalt(parseFloat(runPreSipSalt))} (pre-load)` },
+    { label: "Sugar", val: `${runPreSipSugar} g`, sub: `${gramsToTbspSugar(runPreSipSugar)} (fast carbs)` },
+    { label: "Fresh Lime Juice", val: `${runPreSipLime} tbsp`, sub: "Crisp pre-run hydration" }
+  ]);
+  document.getElementById("hydE_preNote").textContent =
+    `Mix ${runPreSipMl} ml water + ${runPreSipSugar}g sugar + ${runPreSipSalt}g Celtic salt + ${runPreSipLime} tbsp lime. Sip steadily over ${runHoursBefore} hr(s) before running (matches B's ${runPreRate} g/kg/hr formula).`;
+
+  // SECTION F: SWIM TRAINING SESSIONS (NO KURMA — DRINK + PRE-SWIM BREAD & JAM)
+  const swimTrainPaceStr = document.getElementById("swimTrainPace").value || "2:12";
+  const swimTrainDist = parseFloat(document.getElementById("swimTrainDist").value) || 0;
+  const swimTrainCarbsHr = parseFloat(document.getElementById("swimTrainCarbsHr").value) || 0;
+  const swimHoursBefore = parseFloat(document.getElementById("swimHoursBefore").value) || 0;
+
+  const swimPaceMinPer100m = parsePaceToMinutes(swimTrainPaceStr);
+  const swimTrainHours = swimPaceMinPer100m > 0 ? (swimTrainDist * 10 * swimPaceMinPer100m) / 60 : 0;
+  const swimPreRate = preCarbsPerKgHr || 1.0;
+  const swimPreCarbs = Math.round(swimPreRate * weight * swimHoursBefore);
+  const swimDuringCarbs = Math.round(swimTrainCarbsHr * swimTrainHours);
+
+  // ~25 g carbs per slice of white bread + 1 tbsp jam (15g bread + 10g jam)
+  const carbsPerBreadJamSlice = 25;
+  const swimBreadSlices = swimPreCarbs / carbsPerBreadJamSlice;
+  const swimBreadRound = Math.ceil(swimBreadSlices);
+
+  document.getElementById("swimDurationHint").textContent = `Est. Swim Time: ${formatDuration(swimTrainHours)}`;
+  document.getElementById("out15_swimPreCarbs").textContent = `${swimPreCarbs} g`;
+  document.getElementById("out15_swimPreFormula").textContent = `${swimPreRate} g × ${weight} kg × ${swimHoursBefore} hrs`;
+  document.getElementById("out16_swimBread").textContent = `${swimBreadSlices.toFixed(1)} slices`;
+  document.getElementById("out16_swimBreadSub").textContent = `~${swimBreadRound} slice(s) white bread + ${swimBreadRound} tbsp jam`;
+  document.getElementById("out17_swimDuringCarbs").textContent = `${swimDuringCarbs} g`;
+  document.getElementById("out17_swimFreq").textContent = swimTrainHours > 0 ? `Sip every 15–20 mins at wall` : "—";
+
+  const hydF_waterMl = Math.max(500, Math.round((swimTrainHours * (mlPerHr * 0.75)) / 50) * 50);
+  const hydF_liters = hydF_waterMl / 1000;
+  const hydF_salt = (hydF_liters * saltPerL).toFixed(1);
+  const hydF_lime = Math.max(1, Math.round(hydF_liters * 2));
+  const hydF_sugar = Math.max(0, Math.round(swimDuringCarbs - hydF_lime * 1.5));
+  const hydF_conc = hydF_waterMl > 0 ? ((swimDuringCarbs / hydF_waterMl) * 100).toFixed(1) : "0";
+  const swimSips = Math.max(1, Math.round((swimTrainHours * 60) / 15));
+  const mlPerSip = Math.round(hydF_waterMl / swimSips);
+
+  document.getElementById("hydF_volBadge").textContent = `Total Fluid: ${hydF_waterMl.toLocaleString()} ml (${hydF_conc}% carb mix)`;
+  renderRecipeGrid("hydF_grid", [
+    { label: "Water", val: `${hydF_waterMl.toLocaleString()} ml`, sub: `Pool-deck bottle (${swimTrainHours.toFixed(1)} hr swim)` },
+    { label: "Celtic / Sea Salt", val: `${hydF_salt} g`, sub: gramsToTspSalt(parseFloat(hydF_salt)) },
+    { label: "Sugar (Drink Only)", val: `${hydF_sugar} g`, sub: `${gramsToTbspSugar(hydF_sugar)} (= ${swimDuringCarbs}g carbs)` },
+    { label: "Fresh Lime Juice", val: `${hydF_lime} tbsp (${hydF_lime * 15} ml)`, sub: "No kurma — crisp citrus taste" }
+  ]);
+
+  // PRE-SWIM FOOD & SIPPING DRINK (SCALED BY HOURS BEFORE SWIM)
+  const swimPreSipMl = Math.max(200, Math.round((swimHoursBefore * 300) / 25) * 25);
+  const swimPreSipL = swimPreSipMl / 1000;
+  const swimPreSipSalt = (swimPreSipL * saltPerL).toFixed(1);
+  const swimPreSipLime = Math.max(1, Math.round(swimPreSipL * 2));
+  const swimPreSipSugar = Math.max(10, Math.round(swimPreCarbs * 0.35));
+  const swimPreFoodCarbs = Math.max(0, swimPreCarbs - swimPreSipSugar);
+  const swimPreSlices = Math.max(1, Math.round(swimPreFoodCarbs / 25));
+
+  document.getElementById("menuF_preHoursLabel").textContent = swimHoursBefore;
+  const swimTotalBreadSlices = Math.max(1, Math.ceil(swimPreFoodCarbs / 25));
+  const swimJamTbsp = swimTotalBreadSlices;
+  const swimBreadMenuCarbs = swimTotalBreadSlices * 25;
+  const swimPreRows = [
+    { t: "Bread + Jam (No Kurma)", f: `${swimTotalBreadSlices} slice(s) white bread + ${swimJamTbsp} tbsp jam`, c: `~${swimBreadMenuCarbs} g` }
+  ];
+  document.getElementById("menuF_preBody").innerHTML = swimPreRows
+    .map(r => `<tr><td><strong>${r.t}</strong></td><td>${r.f}</td><td><strong>${r.c}</strong></td></tr>`)
+    .join("");
+
+  document.getElementById("hydF_preBadge").textContent = `${swimPreSipMl} ml Pre-Swim Bottle`;
+  renderRecipeGrid("hydF_preGrid", [
+    { label: "Water", val: `${swimPreSipMl} ml`, sub: "Sip on way to pool deck" },
+    { label: "Celtic / Sea Salt", val: `${swimPreSipSalt} g`, sub: gramsToTspSalt(parseFloat(swimPreSipSalt)) },
+    { label: "Sugar", val: `${swimPreSipSugar} g`, sub: `${gramsToTbspSugar(swimPreSipSugar)} (pre-pool carbs)` },
+    { label: "Fresh Lime Juice", val: `${swimPreSipLime} tbsp`, sub: "No kurma — light pre-swim mix" }
+  ]);
+  document.getElementById("hydF_preNote").textContent =
+    `Mix ${swimPreSipMl} ml water + ${swimPreSipSugar}g sugar + ${swimPreSipSalt}g Celtic salt + ${swimPreSipLime} tbsp lime. Sip before entering the pool.`;
+
+  document.getElementById("hydF_note").textContent =
+    `How to use (Swim): Eat ~${swimBreadRound} slice(s) of white bread with jam ${swimHoursBefore} hr(s) before swimming (~${swimPreCarbs}g carbs). Keep this bottle on the pool deck and take ~${mlPerSip} ml every 15 minutes during wall breaks.`;
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const dateInput = document.getElementById("planDate");
+  if (dateInput && !dateInput.value) {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    dateInput.value = `${yyyy}-${mm}-${dd}`;
+  }
+  recalculateAll();
+});
+</script>
+</body>
+</html>
